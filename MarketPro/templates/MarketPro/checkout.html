@@ -1,0 +1,69 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}Buyurtma berish | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    {% if messages %}
+        <div class="mb-6 space-y-3">
+            {% for message in messages %}
+                <div class="bg-yellow-50 border-l-4 border-yellow-600 p-4 rounded-lg">
+                    <p class="text-yellow-700 flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        {{ message }}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="flex flex-col lg:flex-row gap-12">
+        <div class="lg:w-2/3 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold mb-6 italic text-blue-600">Yetkazib berish ma'lumotlari</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-600 text-sm font-bold mb-2">Ism</label>
+                        {{ form.ism }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-sm font-bold mb-2">Familiya</label>
+                        {{ form.familiya }}
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label class="block text-gray-600 text-sm font-bold mb-2">Telefon raqami</label>
+                    {{ form.telefon }}
+                </div>
+                <div class="mt-6">
+                    <label class="block text-gray-600 text-sm font-bold mb-2">Manzil</label>
+                    {{ form.manzil }}
+                </div>
+                <button type="submit" class="mt-8 w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-orange-500 transition shadow-lg">
+                    Buyurtmani tasdiqlash
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:w-1/3">
+            <div class="bg-gray-900 text-white p-8 rounded-3xl sticky top-24">
+                <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-4 text-orange-400">Sizning buyurtmangiz</h3>
+                <div class="space-y-4 mb-8">
+                    {% for item in cart_items %}
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-400">{{ item.product.nomi }} x {{ item.miqdor }}</span>
+                        <span class="font-bold">{{ item.jami_narx }} so'm</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="border-t border-gray-700 pt-6 flex justify-between items-center">
+                    <span class="text-lg">Jami summa:</span>
+                    <span class="text-2xl font-black text-orange-500">{{ total_price }} so'm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

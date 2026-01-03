@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} | MarketPro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .product-wrapper {
+            display: flex;
+            gap: 40px;
+        }
+
+        .product-image {
+        flex: 1;
+        max-width: 450px;
+        width: 100%;
+        height: auto; 
+        display: block;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .category {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #ff6f00;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e65c00;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .product-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        .price-value { 
+            color: #27ae60; 
+            font-size: 28px; 
+            font-weight: bold; 
+        }
+
+        .cat-badge { 
+            color: #2563eb; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="product-wrapper">
+
+        <div class="product-image">
+            {% if product.rasm_url %}
+                <img src="{{ product.rasm_url.url }}" alt="{{ product.nomi }}">
+            {% else %}
+                <div style="background: #eee; padding: 50px; text-align: center; border-radius: 12px;"></div>
+                    <p>Rasm yuklanmagan</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h1>{{ product.nomi }}</h1>
+
+            <div class="category" style="margin-bottom: 15px;">
+                <span style="color: #777;">Kategoriya:</span>
+                <span style="color: #2563eb; font-weight: bold;">
+                    {% if product.category %}
+                        {{ product.category.nomi }}
+                    {% else %}
+                        Kategoriya belgilanmagan
+                    {% endif %}
+                </span>
+            </div> 
+            
+            <div class="price">
+                <span style="color: #777; font-size: 18px; font-weight: normal;">Narxi:</span>
+                <span class="price-value">{{ product.narx }} so'm</span>
+            </div>
+
+            <div class="description">
+                <strong>Mahsulot haqida:</strong><br>
+                {{ product.mahsulot_haqida|default:"Ma'lumot berilmagan." }}
+            </div>
+
+            <a href="{% url 'add_to_cart' product.id %}" class="btn">
+                🛒 Savatga qo‘shish
+            </a>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="padding: 15px; background-color: #d4edda; color: #155724; border-radius: 8px; margin-bottom: 20px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <br>
+            <a href="{% url 'home' %}" class="back-link">
+                ← Barcha mahsulotlarga qaytish
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+

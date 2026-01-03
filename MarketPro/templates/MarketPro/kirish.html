@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPro Kirish</title>
+    <style>
+        :root {
+            --primary-blue: #2D5BFF;
+            --primary-orange: #FF7A00;
+            --text-dark: #1A1A1A;
+            --gray: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 24px;
+        }
+
+        .login-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+        }
+
+        .forgot-pw {
+            display: block;
+            text-align: right;
+            font-size: 12px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            margin-top: -15px;
+            margin-bottom: 25px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #1a46e0;
+            box-shadow: 0 5px 15px rgba(45, 91, 255, 0.3);
+        }
+
+        .social-login {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .signup-text {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .signup-text a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+            color: #e74c3c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Xush kelibsiz!</h2>
+    <p>MarketPro profilingizga kiring</p>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+            <label>Email yoki Login</label>
+            <input type="text" name="email" placeholder="misol@mail.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>Parol</label>
+            <input type="password" name="parol" placeholder="********" required>
+        </div>
+
+        <a href="#" class="forgot-pw">Parolni unutdingizmi?</a>
+
+        <button type="submit" class="btn-login">Kirish</button>
+    </form>
+
+    <div class="social-login">
+        <span>Yoki tezkor kirish:</span>
+        <div class="social-buttons">
+            <button type="button" class="social-btn">Google</button>
+            <button type="button" class="social-btn">Telegram</button>
+        </div>
+    </div>
+
+    <div class="signup-text">
+        Hali ro'yxatdan o'tmaganmisiz? <a href="{% url 'signup' %}" class="signup-link">Ro'yxatdan o'tish</a>
+    </div>
+</div>
+
+</body>
+</html>

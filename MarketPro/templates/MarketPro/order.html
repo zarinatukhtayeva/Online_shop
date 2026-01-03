@@ -1,0 +1,19 @@
+{% extends 'MarketPro/index.html' %}
+
+{% block content %}
+<h2>Buyurtma tafsiloti</h2>
+<p>Buyurtma ID: {{ order.id }}</p>
+<p>Holati: {{ order.Buyurtma_holati }}</p>
+<p>Umumiy narx: {{ order.Umumiy_narx }} so'm</p>
+
+<h3>Buyurtmadagi mahsulotlar:</h3>
+<ul>
+    {% for item in order.items %}
+    <li>{{ item.product.Nomi }} — {{ item.Miqdor }} dona — {{ item.Buyurtmaning_narxi }} so'm</li>
+    {% endfor %}
+</ul>
+
+<p>Tolov turi: {{ order.payment.Tolov_turi }}</p>
+<p>Tolangan summa: {{ order.payment.Summa }}</p>
+<p>Tolangan sana: {{ order.payment.Tolangan_sana }}</p>
+{% endblock %}

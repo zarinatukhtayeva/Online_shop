@@ -1,0 +1,176 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}Aloqa | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-16">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-8 flex items-center">
+            <i class="fas fa-envelope mr-4 text-blue-600"></i>
+            Biz bilan bog'laning
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Aloqa ma'lumotlari</h2>
+
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4 mt-1">
+                            <i class="fas fa-phone text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Telefon</h3>
+                            <p class="text-gray-700">+998 (71) 123-45-67</p>
+                            <p class="text-gray-700">+998 (90) 123-45-67</p>
+                            <p class="text-sm text-gray-500 mt-1">Har kuni 9:00 - 21:00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4 mt-1">
+                            <i class="fas fa-envelope text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Email</h3>
+                            <p class="text-gray-700">info@marketpro.uz</p>
+                            <p class="text-gray-700">support@marketpro.uz</p>
+                            <p class="text-sm text-gray-500 mt-1">24/7 javob beramiz</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4 mt-1">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Manzil</h3>
+                            <p class="text-gray-700">Buxoro shahri,</p>
+                            <p class="text-gray-700">M.Iqbol ko'chasi, 11-uy</p>
+                            <p class="text-sm text-gray-500 mt-1">Dushanba - Shanba: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4 mt-1">
+                            <i class="fab fa-telegram text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-1">Telegram</h3>
+                            <p class="text-gray-700">@marketpro_uz</p>
+                            <p class="text-sm text-gray-500 mt-1">Tez javob olish uchun</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-4">Ijtimoiy tarmoqlarda</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-pink-600 text-white p-3 rounded-lg hover:bg-pink-700 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-blue-400 text-white p-3 rounded-lg hover:bg-blue-500 transition">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-red-600 text-white p-3 rounded-lg hover:bg-red-700 transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Xabar yuboring</h2>
+
+                <form method="POST" class="space-y-5">
+                    {% csrf_token %}
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded-lg">
+                                <p class="text-green-700 flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    {{ message }}
+                                </p>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Ismingiz</label>
+                        <input type="text" name="name" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            placeholder="Ismingizni kiriting">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                        <input type="email" name="email" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            placeholder="email@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Telefon</label>
+                        <input type="tel" name="phone"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            placeholder="+998 XX XXX-XX-XX">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Mavzu</label>
+                        <select name="subject" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                            <option value="">Tanlang</option>
+                            <option value="order">Buyurtma haqida savol</option>
+                            <option value="product">Mahsulot haqida</option>
+                            <option value="payment">To'lov masalalari</option>
+                            <option value="delivery">Yetkazib berish</option>
+                            <option value="other">Boshqa</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Xabar</label>
+                        <textarea name="message" rows="4" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            placeholder="Xabaringizni yozing..."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Yuborish
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 rounded-2xl p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Ofisimizga tashrif buyuring</h2>
+            <div class="bg-white rounded-lg overflow-hidden">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3071.234567890123!2d64.420000!3d39.762220!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQ1JzQ0LjAiTiA2NMKwMjUnMTcuNCJF!5e0!3m2!1suz!2suz!4v1234567890123!5m2!1suz!2suz"
+                    width="100%"
+                    height="350"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="inline-flex items-center text-blue-600 font-bold hover:text-blue-700 transition">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Bosh sahifaga qaytish
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

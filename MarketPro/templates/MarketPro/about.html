@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Biz haqimizda | MarketPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md p-4 text-center text-2xl font-bold text-blue-600">
+        Market<span class="text-orange-500">Pro</span>
+    </nav>
+
+    <div class="container mx-auto px-4 py-16 text-center">
+        <h1 class="text-4xl font-extrabold mb-6 italic text-gray-800 underline decoration-blue-500">MarketPro haqida</h1>
+        <div class="max-w-2xl mx-auto text-lg text-gray-600 leading-relaxed space-y-4">
+            <p>MarketPro — bu 2025-yilda asos solingan, sifat va tezlikni birinchi o'ringa qo'yadigan zamonaviy onlayn do'kon.</p>
+            <p>Bizning maqsadimiz — mijozlarimizga eng sara mahsulotlarni hamyonbop narxlarda yetkazib berish.</p>
+        </div>
+        <a href="{% url 'home' %}" class="inline-block mt-10 text-blue-600 font-bold hover:underline">&larr; Orqaga qaytish</a>
+    </div>
+</body>
+</html>

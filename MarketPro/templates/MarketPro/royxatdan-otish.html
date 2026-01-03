@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPro - Ro'yxatdan o'tish</title>
+    <style>
+        :root {
+            --primary-blue: #2D5BFF;
+            --primary-orange: #FF7A00;
+            --bg-color: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .auth-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .auth-container p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-orange);
+        }
+
+        .terms {
+            text-align: left;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .btn-reg {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-reg:hover {
+            background: #e66e00;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .messages {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Yangi hisob ochish</h2>
+    <p>MarketPro oilasiga qo'shiling va 10% chegirmaga ega bo'ling!</p>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="input-row">
+            <div class="input-group">
+                <label>Ism</label>
+                <input type="text" name="ism" placeholder="Aziz" required>
+            </div>
+            <div class="input-group">
+                <label>Familiya</label>
+                <input type="text" name="familiya" placeholder="Rahimov" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="misol@mail.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>Parol o'ylab toping</label>
+            <input type="password" name="parol" placeholder="Kamida 8 ta belgi" required>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" required>
+            <span>Foydalanish shartlari va maxfiylik siyosatiga roziman.</span>
+        </div>
+
+        <button type="submit" class="btn-reg">Ro'yxatdan o'tish</button>
+    </form>
+
+    <div class="login-link">
+        Profilingiz bormi? <a href="{% url 'login' %}">Tizimga kiring</a>
+    </div>
+</div>
+
+</body>
+</html>

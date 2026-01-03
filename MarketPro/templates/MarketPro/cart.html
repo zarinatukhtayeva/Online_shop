@@ -1,0 +1,102 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}Savat | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+        <i class="fas fa-shopping-basket mr-3 text-blue-600"></i> Savatingiz
+    </h2>
+
+    {% if messages %}
+        <div class="mb-6 space-y-3">
+            {% for message in messages %}
+                <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded-lg">
+                    <p class="text-green-700 flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        {{ message }}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if cart_items %}
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                    <th class="p-5 text-gray-600 font-bold uppercase text-xs tracking-wider">Mahsulot</th>
+                    <th class="p-5 text-gray-600 font-bold uppercase text-xs tracking-wider text-center">Miqdor</th>
+                    <th class="p-5 text-gray-600 font-bold uppercase text-xs tracking-wider">Narx</th>
+                    <th class="p-5 text-gray-600 font-bold uppercase text-xs tracking-wider text-right">Jami</th>
+                    <th class="p-5 text-gray-600 font-bold uppercase text-xs tracking-wider text-center">Amallar</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                {% for item in cart_items %}
+                <tr class="hover:bg-blue-50/30 transition">
+                    <td class="p-5">
+                        <div class="flex items-center">
+                            {% if item.product.rasm_url %}
+                                <img src="{{ item.product.rasm_url.url }}" class="w-16 h-16 object-cover rounded-lg mr-4 shadow-sm">
+                            {% endif %}
+                            <span class="font-bold text-gray-800">{{ item.product.nomi }}</span>
+                        </div>
+                    </td>
+                    <td class="p-5 text-center font-medium text-gray-600">
+                        <div class="flex items-center justify-center space-x-3">
+                            <a href="{% url 'decrease_cart_item' item.id %}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-lg flex items-center justify-center transition">
+                                <i class="fas fa-minus text-sm"></i>
+                            </a>
+                            <span class="font-bold">{{ item.miqdor }}</span>
+                            <a href="{% url 'increase_cart_item' item.id %}" class="bg-blue-600 hover:bg-blue-700 text-white w-8 h-8 rounded-lg flex items-center justify-center transition">
+                                <i class="fas fa-plus text-sm"></i>
+                            </a>
+                        </div>
+                    </td>
+                    <td class="p-5 text-gray-600">
+                        {{ item.product.narx }} so'm
+                    </td>
+                    <td class="p-5 text-right font-bold text-blue-600">
+                        {{ item.jami_narx }} so'm
+                    </td>
+                    <td class="p-5 text-center">
+                        <a href="{% url 'remove_from_cart' item.id %}"
+                           onclick="return confirm('Ushbu mahsulotni savatdan o\'chirmoqchimisiz?')"
+                           class="bg-red-100 hover:bg-red-200 text-red-600 px-4 py-2 rounded-lg font-bold transition inline-flex items-center">
+                            <i class="fas fa-trash-alt mr-2"></i>
+                            O'chirish
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="bg-gray-50 p-8 flex flex-col items-end">
+            <div class="text-gray-500 mb-2">Umumiy to'lov:</div>
+            <div class="text-3xl font-black text-gray-900 mb-6">{{ total_price }} so'm</div>
+            
+            <div class="flex space-x-4">
+                <a href="{% url 'home' %}" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-bold hover:bg-gray-300 transition">
+                    Xaridni davom ettirish
+                </a>
+                <a href="{% url 'checkout' %}" class="bg-orange-500 text-white px-10 py-3 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-200">
+                    Buyurtma berish
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-20 bg-white rounded-3xl border-2 border-dashed border-gray-200">
+        <i class="fas fa-shopping-cart text-6xl text-gray-200 mb-4"></i>
+        <p class="text-gray-500 text-xl font-medium">Savatingiz hozircha bo'sh.</p>
+        <a href="{% url 'home' %}" class="mt-6 inline-block bg-blue-600 text-white px-8 py-3 rounded-xl font-bold shadow-md">
+            Do'konga qaytish
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

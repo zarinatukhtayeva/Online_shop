@@ -1,0 +1,48 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Mahsulotlar katalogi</h2>
+
+    <div class="flex flex-wrap gap-3 mb-10 justify-center">
+        <a href="{% url 'product_list' %}" 
+           class="px-6 py-2 rounded-full border {% if not request.GET.category %}bg-blue-600 text-white border-blue-600{% else %}bg-white text-gray-600 border-gray-200 hover:border-blue-400{% endif %} transition">
+            Hammasi
+        </a>
+        {% for cat in categories %}
+            <a href="{% url 'product_list' %}?category={{ cat.id }}" 
+               class="px-6 py-2 rounded-full border {% if request.GET.category == cat.id|stringformat:'s' %}bg-blue-600 text-white border-blue-600{% else %}bg-white text-gray-600 border-gray-200 hover:border-blue-400{% endif %} transition">
+                {{ cat.nomi }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {% for product in products %}
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 p-5 border border-gray-100 group">
+                <div class="h-48 bg-gray-100 rounded-xl mb-4 overflow-hidden">
+                    {% if product.rasm_url %}
+                        <img src="{{ product.rasm_url.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400">Rasm yo'q</div>
+                    {% endif %}
+                </div>
+
+                <h3 class="font-bold text-lg text-gray-800 mb-2">{{ product.nomi }}</h3>
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-xl font-bold text-blue-600">{{ product.narx }} so'm</span>
+                    <a href="{% url 'product_detail' product.id %}" class="bg-blue-50 text-blue-600 p-2 rounded-lg hover:bg-blue-600 hover:text-white transition">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-span-full text-center py-20 bg-white rounded-3xl border-2 border-dashed border-gray-200">
+                <h3 class="text-xl text-gray-500">Hech narsa topilmadi 🔍</h3>
+                <a href="{% url 'product_list' %}" class="text-blue-600 underline mt-4 inline-block">Barcha mahsulotlarga qaytish</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

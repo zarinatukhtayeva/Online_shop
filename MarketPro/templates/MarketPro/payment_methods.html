@@ -1,0 +1,88 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}To'lov usullari | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-16">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-8 flex items-center">
+            <i class="fas fa-credit-card mr-4 text-blue-600"></i>
+            To'lov usullari
+        </h1>
+
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <p class="text-lg text-gray-600 mb-8">
+                MarketPro da xaridlaringiz uchun turli xil to'lov usullaridan foydalanishingiz mumkin. Biz sizning qulayligingiz uchun eng mashhur to'lov tizimlarini qo'llab-quvvatlaymiz.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Payme</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Payme ilovasi orqali tez va xavfsiz to'lov. Har qanday bank kartasidan foydalanishingiz mumkin.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-wallet text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Click</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Click ilovasi orqali to'lov. Tez va oson to'lov imkoniyati.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-credit-card text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Bank kartasi</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        To'g'ridan-to'g'ri bank kartangiz bilan to'lang. Visa va Mastercard kartalari qabul qilinadi.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-money-bill-wave text-orange-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Naqd pul</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Mahsulot yetkazilganda naqd pul bilan to'lash imkoniyati.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-shield-alt text-blue-600 mr-2"></i>
+                    Xavfsizlik kafolati
+                </h4>
+                <p class="text-gray-700">
+                    Barcha to'lovlar xavfsiz SSL shifrlash protokoli orqali amalga oshiriladi. Sizning karta ma'lumotlaringiz butunlay himoyalangan.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="inline-flex items-center text-blue-600 font-bold hover:text-blue-700 transition">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Bosh sahifaga qaytish
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

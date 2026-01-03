@@ -1,0 +1,130 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}Savollar (FAQ) | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-16">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-8 flex items-center">
+            <i class="fas fa-question-circle mr-4 text-blue-600"></i>
+            Tez-tez beriladigan savollar
+        </h1>
+
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <p class="text-lg text-gray-600 mb-8">
+                Bu yerda MarketPro haqida eng ko'p beriladigan savollarga javoblar mavjud. Agar savolingiz ro'yxatda bo'lmasa, <a href="{% url 'contact' %}" class="text-blue-600 hover:underline">biz bilan bog'laning</a>.
+            </p>
+
+            <div class="space-y-6">
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Buyurtmani qanday berish mumkin?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Kerakli mahsulotni tanlang, savatga qo'shing va "Buyurtma berish" tugmasini bosing. Keyin kontakt ma'lumotlaringizni kiriting va to'lov usulini tanlang.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Yetkazib berish qancha vaqt oladi?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Toshkent shahri ichida 1-2 kun, viloyatlarga 3-5 ish kuni ichida yetkazib beramiz. Buyurtma holati haqida SMS orqali xabar beramiz.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Yetkazib berish narxi qancha?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Toshkent shahri bo'ylab yetkazib berish bepul. Viloyatlarga 30,000 so'mdan. 500,000 so'm va undan yuqori buyurtmalar uchun yetkazib berish butun O'zbekiston bo'ylab bepul.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Qanday to'lov usullari mavjud?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Payme, Click, bank kartasi va naqd pul orqali to'lash mumkin. To'liq ma'lumot uchun <a href="{% url 'payment_methods' %}" class="text-blue-600 hover:underline">To'lov usullari</a> sahifasiga o'ting.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Mahsulotni qaytarish mumkinmi?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Ha, xarid qilgan kundan boshlab 14 kun ichida mahsulotni qaytarishingiz yoki almashtirishingiz mumkin. Batafsil ma'lumot uchun <a href="{% url 'returns' %}" class="text-blue-600 hover:underline">Qaytarish siyosati</a> sahifasiga o'ting.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Mahsulotlar asl (original) ekanligiga qanday ishonch hosil qilish mumkin?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Biz faqat rasmiy yetkazib beruvchilar va ishonchli brendlar bilan ishlaymiz. Barcha mahsulotlar kafolat bilan ta'minlanadi va zarur sertifikatlarga ega.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Buyurtmani bekor qilish mumkinmi?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Buyurtma jo'natilishdan oldin uni bekor qilishingiz yoki o'zgartirishingiz mumkin. Buning uchun mijozlarni qo'llab-quvvatlash xizmatiga murojaat qiling.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Chegirmalar va aksiyalar haqida qayerdan bilish mumkin?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Bosh sahifada va mahsulot katalogida joriy chegirmalar ko'rsatiladi. Yangi aksiyalar haqida birinchilardan bo'lib bilish uchun ro'yxatdan o'ting va obunachi bo'ling.
+                    </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-start">
+                        <i class="fas fa-chevron-circle-right text-blue-600 mr-3 mt-1"></i>
+                        <span>Maxsus buyurtma berish mumkinmi?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-8">
+                        Agar kerakli mahsulotni topa olmasangiz, <a href="{% url 'contact' %}" class="text-blue-600 hover:underline">bog'laning</a>. Biz sizning istaklaringizni hisobga olib, mahsulotni topishga harakat qilamiz.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg mt-8">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-headset text-blue-600 mr-2"></i>
+                    Qo'shimcha yordam kerakmi?
+                </h4>
+                <p class="text-gray-700">
+                    Agar savolingizga javob topa olmasangiz, biz bilan bog'laning. Mijozlarni qo'llab-quvvatlash xizmati har kuni 9:00 dan 21:00 gacha ishlaydi.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="inline-flex items-center text-blue-600 font-bold hover:text-blue-700 transition">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Bosh sahifaga qaytish
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

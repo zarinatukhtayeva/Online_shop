@@ -1,0 +1,100 @@
+{% extends 'MarketPro/base.html' %}
+{% load static %}
+
+{% block title %}Qaytarish siyosati | MarketPro{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-16">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-8 flex items-center">
+            <i class="fas fa-undo-alt mr-4 text-blue-600"></i>
+            Qaytarish va almashtirish
+        </h1>
+
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Qaytarish shartlari</h2>
+                <p class="text-gray-600 mb-4">
+                    MarketPro mijozlarimizning qoniqishi bizning asosiy maqsadimiz. Agar siz sotib olgan mahsulot kutganingizdek bo'lmasa, biz uni qaytarish yoki almashtirish imkoniyatini taqdim etamiz.
+                </p>
+            </div>
+
+            <div class="space-y-6 mb-8">
+                <div class="border-l-4 border-blue-600 pl-6 py-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">
+                        <i class="fas fa-calendar-alt text-blue-600 mr-2"></i>
+                        Qaytarish muddati
+                    </h3>
+                    <p class="text-gray-700">
+                        Mahsulotni xarid qilgan kundan boshlab 14 kun ichida qaytarish yoki almashtirish mumkin.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-green-600 pl-6 py-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">
+                        <i class="fas fa-box text-green-600 mr-2"></i>
+                        Mahsulot holati
+                    </h3>
+                    <p class="text-gray-700">
+                        Qaytariladigan mahsulot asl qadoqda, ishlatilmagan va zararsiz holatda bo'lishi kerak. Barcha yorliqlar va aksessuarlar saqlanishi shart.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-orange-600 pl-6 py-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">
+                        <i class="fas fa-money-bill-wave text-orange-600 mr-2"></i>
+                        To'lov qaytarish
+                    </h3>
+                    <p class="text-gray-700">
+                        Mahsulot qaytarilgandan keyin 5-7 ish kuni ichida to'lovingiz qaytariladi. To'lov xarid paytida foydalanilgan usul orqali qaytariladi.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-purple-600 pl-6 py-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">
+                        <i class="fas fa-exchange-alt text-purple-600 mr-2"></i>
+                        Almashtirish
+                    </h3>
+                    <p class="text-gray-700">
+                        Agar mahsulotni boshqasiga almashtirmoqchi bo'lsangiz, biz buni tez orada amalga oshiramiz. Narx farqi bo'lsa, qo'shimcha to'lov yoki qaytarish amalga oshiriladi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                    Qaytarib bo'lmaydigan mahsulotlar
+                </h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                    <li>Shaxsiy gigiena mahsulotlari</li>
+                    <li>Ochilgan oziq-ovqat mahsulotlari</li>
+                    <li>Maxsus buyurtma asosida tayyorlangan mahsulotlar</li>
+                    <li>Raqamli mahsulotlar va dasturiy ta'minot</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-phone-alt text-blue-600 mr-2"></i>
+                    Qaytarish uchun bog'laning
+                </h4>
+                <p class="text-gray-700 mb-3">
+                    Mahsulotni qaytarish yoki almashtirish uchun bizning mijozlarni qo'llab-quvvatlash xizmatimiz bilan bog'laning:
+                </p>
+                <div class="flex flex-col space-y-2 text-gray-700">
+                    <p><i class="fas fa-envelope text-blue-600 mr-2"></i> support@marketpro.uz</p>
+                    <p><i class="fas fa-phone text-blue-600 mr-2"></i> +998 (71) 123-45-67</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="inline-flex items-center text-blue-600 font-bold hover:text-blue-700 transition">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Bosh sahifaga qaytish
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
